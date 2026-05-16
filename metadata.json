@@ -1,0 +1,7 @@
+{
+  "name": "MARB Voice - Generador de Voz Persuasiva",
+  "description": "Plataforma avanzada de Text-to-Speech para marketing y ventas con IA.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
