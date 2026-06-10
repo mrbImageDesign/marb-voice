@@ -132,7 +132,9 @@ def generate(text: str, voice: str, accent: str, style: str,
 
 def main():
     parser = argparse.ArgumentParser(description="Gemini TTS directo")
-    parser.add_argument("--text", required=True, help="Texto a leer")
+    grp = parser.add_mutually_exclusive_group(required=True)
+    grp.add_argument("--text", help="Texto a leer (inline)")
+    grp.add_argument("--text-file", help="Ruta a archivo .txt con el texto (UTF-8) — usar cuando el texto es multilínea para evitar mangling de shell")
     parser.add_argument("--voice", default="Kore",
                         help="Voz Gemini (Kore, Zephyr, Aoede, Charon, Fenrir, etc.)")
     parser.add_argument("--accent", default="American English warm B2B",
@@ -147,8 +149,10 @@ def main():
     args = parser.parse_args()
     load_env()
 
+    text = args.text if args.text else Path(args.text_file).read_text(encoding="utf-8")
+
     out = generate(
-        text=args.text,
+        text=text,
         voice=args.voice,
         accent=args.accent,
         style=args.style,
